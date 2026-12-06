@@ -5,19 +5,20 @@ function Dark-Soul {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="DARK SOUL // GOLD EDITION TWEAK SUITE"
-        Width="880" Height="760"
+        Width="980" Height="820"
+        MinWidth="900" MinHeight="720"
         WindowStartupLocation="CenterScreen"
-        ResizeMode="CanMinimize"
-        Background="#070709">
+        ResizeMode="CanResizeWithGrip"
+        Background="#060608">
     <Window.Resources>
         <Style TargetType="Button">
-            <Setter Property="Background" Value="#12100C"/>
-            <Setter Property="Foreground" Value="#F8FAFC"/>
-            <Setter Property="BorderBrush" Value="#3D3116"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="14,10"/>
-            <Setter Property="Margin" Value="0,0,0,8"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="#14110B"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#4A3812"/>
+            <Setter Property="BorderThickness" Value="1.2"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Margin" Value="0,0,0,9"/>
+            <Setter Property="FontSize" Value="13.5"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -28,19 +29,19 @@ function Dark-Soul {
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="9"
+                                CornerRadius="10"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="BtnBorder" Property="Background" Value="#1E180B"/>
-                                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#F59E0B"/>
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#211A0C"/>
+                                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#FBBF24"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="BtnBorder" Property="Background" Value="#2B210B"/>
-                                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#FBBF24"/>
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#2E230E"/>
+                                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#FDE68A"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -49,7 +50,7 @@ function Dark-Soul {
         </Style>
     </Window.Resources>
 
-    <Grid Margin="18">
+    <Grid Margin="22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -57,78 +58,79 @@ function Dark-Soul {
         </Grid.RowDefinitions>
 
         <!-- Gold & Obsidian Header -->
-        <Border Grid.Row="0" Background="#0E0C08" BorderBrush="#785A1A" BorderThickness="1.2" CornerRadius="14" Padding="18,14" Margin="0,0,0,14">
+        <Border Grid.Row="0" Background="#0E0B06" BorderBrush="#8A6519" BorderThickness="1.5" CornerRadius="16" Padding="22,16" Margin="0,0,0,16">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
-                    <TextBlock Text="DARK SOUL" Foreground="#FBBF24" FontSize="24" FontWeight="ExtraBold" HorizontalAlignment="Right"/>
-                    <TextBlock Text="OBSIDIAN &amp; GOLD SYSTEM OPTIMIZER" Foreground="#D4AF37" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    <TextBlock Text="DARK SOUL" Foreground="#FBBF24" FontSize="28" FontWeight="ExtraBold" HorizontalAlignment="Right"/>
+                    <TextBlock Text="OBSIDIAN &amp; GOLD SYSTEM OPTIMIZER" Foreground="#E5C158" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" Margin="0,2,0,0"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
-                    <Border Background="#1D1608" BorderBrush="#D97706" BorderThickness="1" CornerRadius="7" Padding="11,6" Margin="0,0,8,0">
-                        <TextBlock Text="BLACK &amp; GOLD UI" Foreground="#FCD34D" FontSize="11" FontWeight="Bold"/>
+                    <Border Background="#221908" BorderBrush="#F59E0B" BorderThickness="1.2" CornerRadius="8" Padding="14,7" Margin="0,0,10,0">
+                        <TextBlock Text="BLACK &amp; GOLD EDITION" Foreground="#FDE68A" FontSize="12" FontWeight="Bold"/>
                     </Border>
-                    <Border Background="#141417" BorderBrush="#334155" BorderThickness="1" CornerRadius="7" Padding="11,6">
-                        <TextBlock Text="v2.3" Foreground="#E2E8F0" FontSize="11" FontWeight="Bold"/>
+                    <Border Background="#131317" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="8" Padding="14,7">
+                        <TextBlock Text="v2.4 • PRO UI" Foreground="#F4F4F5" FontSize="12" FontWeight="Bold"/>
                     </Border>
                 </StackPanel>
             </DockPanel>
         </Border>
 
         <!-- Scrollable Content -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
             <StackPanel>
 
-                <!-- Startup Folder & Scripts -->
-                <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
+                <!-- 0. Startup Folder & Restore Point -->
+                <Border Background="#0E0B06" BorderBrush="#5C4414" BorderThickness="1.2" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="0. مجلد بدء التشغيل وملفات Dark Soul (Startup Folder)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
-                        <TextBlock Text="يفتح مباشرة: %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup" Foreground="#E2E8F0" FontSize="12" Margin="0,0,0,4"/>
-                        <TextBlock Text="الملفات المطلوب وضعها داخله: Darksoul task killer • Darksoul_Start_up_Cleaner" Foreground="#FCD34D" FontSize="12" Margin="0,0,0,10"/>
+                        <TextBlock Text="0. مجلد بدء التشغيل ونقطة الاستعادة (Startup &amp; Restore)" Foreground="#FBBF24" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <TextBlock Text="المسار المباشر: %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup" Foreground="#E4E4E7" FontSize="12.5" Margin="0,0,0,4"/>
+                        <TextBlock Text="الملفات المطلوب وضعها: Darksoul task killer • Darksoul_Start_up_Cleaner" Foreground="#FDE68A" FontSize="12.5" Margin="0,0,0,12"/>
                         <Button x:Name="BtnStartupFolder" Content="فتح مجلد Startup مباشرة لوضع (Darksoul task killer و Darksoul_Start_up_Cleaner)"/>
                         <Button x:Name="BtnRestorePoint" Content="فتح نافذة إنشاء نقطة استعادة النظام (System Restore — سوي أو لا تسوي على كيفك)"/>
                     </StackPanel>
                 </Border>
 
-                <!-- 1. Visual Effects, CPU & Timer Resolution -->
-                <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
+                <!-- 1. Performance, CPU & Timer Resolution -->
+                <Border Background="#0E0B06" BorderBrush="#5C4414" BorderThickness="1.2" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="1. إعدادات الأداء، المظهر، المعالج، و Timer Resolution" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
-                        <TextBlock Text="تفعيل بس: Show window contents while dragging • Smooth edges of screen fonts" Foreground="#FCD34D" FontSize="12" Margin="0,0,0,10"/>
+                        <TextBlock Text="1. إعدادات الأداء، المظهر، المعالج، و Timer Resolution" Foreground="#FBBF24" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <TextBlock Text="تفعيل بس: Show window contents while dragging • Smooth edges of screen fonts" Foreground="#FDE68A" FontSize="12.5" Margin="0,0,0,12"/>
                         <Button x:Name="BtnPerf" Content="فتح SystemPropertiesPerformance.exe (تفعيل بس: Show window contents while dragging و Smooth edges of screen fonts)"/>
                         <Button x:Name="BtnMsconfig" Content="فتح msconfig (Boot &gt; Advanced options لتعديل عدد أنوية CPU)"/>
                         <Button x:Name="BtnTimerRes" Content="تفعيل Timer Resolution (GlobalTimerResolutionRequests = 1 في Registry)"/>
                     </StackPanel>
                 </Border>
 
-                <!-- RAM Tweaks (16GB & 32GB) -->
-                <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
+                <!-- 1B. RAM Tweaks -->
+                <Border Background="#0E0B06" BorderBrush="#5C4414" BorderThickness="1.2" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="1B. تويكات الرامات (SvcHostSplitThresholdInKB)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="2. تويكات الرامات (SvcHostSplitThresholdInKB)" Foreground="#FBBF24" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <TextBlock Text="اختر سعة الرام المناسبة لجهازك ثم أعد تشغيل النظام لتطبيق القيمة بالكامل" Foreground="#E4E4E7" FontSize="12.5" Margin="0,0,0,12"/>
                         <Button x:Name="BtnRam16" Content="تطبيق تويك 16 رام (16GB — SvcHostSplitThresholdInKB = 16777216)"/>
                         <Button x:Name="BtnRam32" Content="تطبيق تويك 32 رام (32GB — SvcHostSplitThresholdInKB = 33554432)"/>
                     </StackPanel>
                 </Border>
 
-                <!-- 2. Gaming & Graphics -->
-                <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
+                <!-- 3. Gaming & Graphics -->
+                <Border Background="#0E0B06" BorderBrush="#5C4414" BorderThickness="1.2" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="2. إعدادات الألعاب والرسوميات (Gaming &amp; Graphics)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="3. إعدادات الألعاب والرسوميات (Gaming &amp; Graphics)" Foreground="#FBBF24" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,12"/>
                         <Button x:Name="BtnGameBar" Content="فتح إعدادات Game Bar (تطفيه)"/>
                         <Button x:Name="BtnGameMode" Content="فتح إعدادات Game Mode (تفعيل)"/>
                         <Button x:Name="BtnGraphics" Content="اختصار فتح Graphics Settings (تفعيل)"/>
                     </StackPanel>
                 </Border>
 
-                <!-- 3. Group Policy, UAC & Chris Titus -->
-                <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
+                <!-- 4. Group Policy, UAC & Chris Titus -->
+                <Border Background="#0E0B06" BorderBrush="#5C4414" BorderThickness="1.2" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="3. سياسات النظام، إشعارات UAC، وأداة Chris Titus" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <TextBlock Text="4. سياسات النظام، إشعارات UAC، وأداة Chris Titus" Foreground="#FBBF24" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,8"/>
                         <Button x:Name="BtnGpedit" Content="فتح gpedit.msc مباشرة بنقرة واحدة"/>
-                        <Border Background="#14110A" BorderBrush="#6B4E16" BorderThickness="1" CornerRadius="9" Padding="11" Margin="0,0,0,10">
+                        <Border Background="#161209" BorderBrush="#7A5917" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,12">
                             <StackPanel>
-                                <TextBlock Text="المسار داخل gpedit.msc:" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
-                                <TextBlock Text="Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; App Privacy &gt; Let Windows apps run in the background" Foreground="#F8FAFC" FontSize="12" TextWrapping="Wrap"/>
-                                <TextBlock Text="الحالة المطلوبة: فعل (Enabled)" Foreground="#FBBF24" FontSize="12" FontWeight="Bold" Margin="0,4,0,0"/>
+                                <TextBlock Text="المسار المطلوب داخل gpedit.msc:" Foreground="#FBBF24" FontSize="12" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <TextBlock Text="Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; App Privacy &gt; Let Windows apps run in the background" Foreground="#FFFFFF" FontSize="12.5" TextWrapping="Wrap"/>
+                                <TextBlock Text="الحالة المطلوبة: فعل (Enabled)" Foreground="#FDE68A" FontSize="12.5" FontWeight="Bold" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
                         <Button x:Name="BtnDisableUAC" Content="تطفي إشعار وندوز (Disable UAC — إيقاف نافذة Yes / No)"/>
@@ -137,10 +139,10 @@ function Dark-Soul {
                     </StackPanel>
                 </Border>
 
-                <!-- 4. Privacy, Startup Apps & Power -->
-                <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
+                <!-- 5. Privacy, Startup Apps & Power -->
+                <Border Background="#0E0B06" BorderBrush="#5C4414" BorderThickness="1.2" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="4. الخصوصية، بدء التشغيل، وخيارات الطاقة" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="5. الخصوصية، بدء التشغيل، وخيارات الطاقة" Foreground="#FBBF24" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,12"/>
                         <Button x:Name="BtnPrivacy" Content="اختصار الخصوصية (ms-settings:privacy) — طفي الي ماتحتاجه"/>
                         <Button x:Name="BtnStartup" Content="اختصار تطبيقات بدء التشغيل (ms-settings:startupapps) — طفي كل شي"/>
                         <Button x:Name="BtnUltimatePower" Content="Enable Ultimate Performance (تفعيل خطة الأداء القصوى وفتح تعديل الطاقة)"/>
@@ -148,11 +150,11 @@ function Dark-Soul {
                     </StackPanel>
                 </Border>
 
-                <!-- 5. Browser, Discord & System Cleaner -->
-                <Border Background="#0E0C08" BorderBrush="#785A1A" BorderThickness="1.2" CornerRadius="12" Padding="15" Margin="0,0,0,6">
+                <!-- 6. Browser, Discord & System Cleaner -->
+                <Border Background="#0E0B06" BorderBrush="#8A6519" BorderThickness="1.5" CornerRadius="14" Padding="18,16" Margin="0,0,0,8">
                     <StackPanel>
-                        <TextBlock Text="5. تويكات المتصفحات، ديسكورد، والتنظيف (Browser, Discord &amp; Clean)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
-                        <TextBlock Text="تنفيذ أوامر التحسين والتنظيف عبر CMD و PowerShell (يُفضّل التشغيل كمسؤول)" Foreground="#FCD34D" FontSize="12" Margin="0,0,0,10"/>
+                        <TextBlock Text="6. تويكات المتصفحات، ديسكورد، والتنظيف (Browser, Discord &amp; Clean)" Foreground="#FBBF24" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <TextBlock Text="تنفيذ أوامر التحسين والتنظيف عبر CMD و PowerShell (يُفضّل التشغيل كمسؤول)" Foreground="#FDE68A" FontSize="12.5" Margin="0,0,0,12"/>
                         <Button x:Name="BtnBrowserTweak" Content="تشغيل تويك المتصفحات (Dark Soul Tweak browser — Chrome / Brave / Edge / Firefox / Opera / Vivaldi)"/>
                         <Button x:Name="BtnDiscordTweak" Content="تشغيل تويك ديسكورد (Dark Soul Tweak discord — إغلاق، أولوية، كاش، Overlay، DNS)"/>
                         <Button x:Name="BtnCleanLogs" Content="تنظيف ملفات .log عبر CMD (يفتح CMD وينفّذ cd\ ثم del *.log /a /s /q /f ثم pause)"/>
@@ -163,10 +165,10 @@ function Dark-Soul {
         </ScrollViewer>
 
         <!-- Gold Footer Bar -->
-        <Border Grid.Row="2" Background="#0E0C08" BorderBrush="#785A1A" BorderThickness="1" CornerRadius="11" Padding="14,9" Margin="0,12,0,0">
+        <Border Grid.Row="2" Background="#0E0B06" BorderBrush="#8A6519" BorderThickness="1.2" CornerRadius="13" Padding="16,11" Margin="0,14,0,0">
             <DockPanel LastChildFill="True">
-                <TextBlock x:Name="TxtStatus" Text="DARK SOUL جاهز — اختر أي أداة أو تويك من القائمة" Foreground="#FBBF24" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <Button x:Name="BtnExit" DockPanel.Dock="Right" Content="إغلاق" Margin="0" Padding="16,6" Background="#241111" BorderBrush="#991B1B" Foreground="#FECACA"/>
+                <TextBlock x:Name="TxtStatus" Text="DARK SOUL جاهز — اختر أي أداة أو تويك من القائمة" Foreground="#FBBF24" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button x:Name="BtnExit" DockPanel.Dock="Right" Content="إغلاق" Margin="0" Padding="18,7" Background="#291212" BorderBrush="#B91C1C" Foreground="#FEE2E2"/>
             </DockPanel>
         </Border>
     </Grid>
