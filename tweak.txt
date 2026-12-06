@@ -5,7 +5,7 @@ function Dark-Soul {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="DARK SOUL // GOLD EDITION TWEAK SUITE"
-        Width="860" Height="700"
+        Width="860" Height="720"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
         Background="#070709">
@@ -68,7 +68,7 @@ function Dark-Soul {
                         <TextBlock Text="BLACK &amp; GOLD UI" Foreground="#FCD34D" FontSize="11" FontWeight="Bold"/>
                     </Border>
                     <Border Background="#141417" BorderBrush="#334155" BorderThickness="1" CornerRadius="7" Padding="11,6">
-                        <TextBlock Text="v2.0" Foreground="#E2E8F0" FontSize="11" FontWeight="Bold"/>
+                        <TextBlock Text="v2.1" Foreground="#E2E8F0" FontSize="11" FontWeight="Bold"/>
                     </Border>
                 </StackPanel>
             </DockPanel>
@@ -129,6 +129,7 @@ function Dark-Soul {
                         <TextBlock Text="4. الخصوصية، بدء التشغيل، وخيارات الطاقة" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
                         <Button x:Name="BtnPrivacy" Content="اختصار الخصوصية (ms-settings:privacy) — طفي الي ماتحتاجه"/>
                         <Button x:Name="BtnStartup" Content="اختصار تطبيقات بدء التشغيل (ms-settings:startupapps) — طفي كل شي"/>
+                        <Button x:Name="BtnUltimatePower" Content="Enable Ultimate Performance (تفعيل خطة الأداء القصوى وفتح تعديل الطاقة)"/>
                         <Button x:Name="BtnPower" Content="فتح Edit Power Plan / Power Options (powercfg.cpl)"/>
                     </StackPanel>
                 </Border>
@@ -169,6 +170,7 @@ function Dark-Soul {
     $btnCTT           = $window.FindName("BtnCTT")
     $btnPrivacy       = $window.FindName("BtnPrivacy")
     $btnStartup       = $window.FindName("BtnStartup")
+    $btnUltimatePower = $window.FindName("BtnUltimatePower")
     $btnPower         = $window.FindName("BtnPower")
     $btnBrowserTweak  = $window.FindName("BtnBrowserTweak")
     $btnDiscordTweak  = $window.FindName("BtnDiscordTweak")
@@ -222,6 +224,11 @@ function Dark-Soul {
     $btnStartup.Add_Click({
         $txtStatus.Text = "تم فتح Startup Apps — طفي كل شي"
         Start-Process "C:\Windows\explorer.exe" -ArgumentList "ms-settings:startupapps"
+    })
+
+    $btnUltimatePower.Add_Click({
+        $txtStatus.Text = "جاري تفعيل Ultimate Performance وفتح خيارات الطاقة..."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit", "-Command", "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; `$scheme = (powercfg -list | Select-String 'Ultimate Performance').Line -replace '.*GUID:\s*([a-f0-9-]+).*','`$1'; if (`$scheme) { powercfg -setactive `$scheme }; start control.exe powercfg.cpl"
     })
 
     $btnPower.Add_Click({
