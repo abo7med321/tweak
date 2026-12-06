@@ -5,7 +5,7 @@ function Dark-Soul {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="DARK SOUL // GOLD EDITION TWEAK SUITE"
-        Width="860" Height="720"
+        Width="880" Height="760"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
         Background="#070709">
@@ -68,7 +68,7 @@ function Dark-Soul {
                         <TextBlock Text="BLACK &amp; GOLD UI" Foreground="#FCD34D" FontSize="11" FontWeight="Bold"/>
                     </Border>
                     <Border Background="#141417" BorderBrush="#334155" BorderThickness="1" CornerRadius="7" Padding="11,6">
-                        <TextBlock Text="v2.1" Foreground="#E2E8F0" FontSize="11" FontWeight="Bold"/>
+                        <TextBlock Text="v2.3" Foreground="#E2E8F0" FontSize="11" FontWeight="Bold"/>
                     </Border>
                 </StackPanel>
             </DockPanel>
@@ -85,15 +85,27 @@ function Dark-Soul {
                         <TextBlock Text="يفتح مباشرة: %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup" Foreground="#E2E8F0" FontSize="12" Margin="0,0,0,4"/>
                         <TextBlock Text="الملفات المطلوب وضعها داخله: Darksoul task killer • Darksoul_Start_up_Cleaner" Foreground="#FCD34D" FontSize="12" Margin="0,0,0,10"/>
                         <Button x:Name="BtnStartupFolder" Content="فتح مجلد Startup مباشرة لوضع (Darksoul task killer و Darksoul_Start_up_Cleaner)"/>
+                        <Button x:Name="BtnRestorePoint" Content="فتح نافذة إنشاء نقطة استعادة النظام (System Restore — سوي أو لا تسوي على كيفك)"/>
                     </StackPanel>
                 </Border>
 
-                <!-- 1. Visual Effects -->
+                <!-- 1. Visual Effects, CPU & Timer Resolution -->
                 <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="1. إعدادات الأداء والمظهر (Performance Options)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock Text="1. إعدادات الأداء، المظهر، المعالج، و Timer Resolution" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
                         <TextBlock Text="تفعيل بس: Show window contents while dragging • Smooth edges of screen fonts" Foreground="#FCD34D" FontSize="12" Margin="0,0,0,10"/>
                         <Button x:Name="BtnPerf" Content="فتح SystemPropertiesPerformance.exe (تفعيل بس: Show window contents while dragging و Smooth edges of screen fonts)"/>
+                        <Button x:Name="BtnMsconfig" Content="فتح msconfig (Boot &gt; Advanced options لتعديل عدد أنوية CPU)"/>
+                        <Button x:Name="BtnTimerRes" Content="تفعيل Timer Resolution (GlobalTimerResolutionRequests = 1 في Registry)"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- RAM Tweaks (16GB & 32GB) -->
+                <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="1B. تويكات الرامات (SvcHostSplitThresholdInKB)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <Button x:Name="BtnRam16" Content="تطبيق تويك 16 رام (16GB — SvcHostSplitThresholdInKB = 16777216)"/>
+                        <Button x:Name="BtnRam32" Content="تطبيق تويك 32 رام (32GB — SvcHostSplitThresholdInKB = 33554432)"/>
                     </StackPanel>
                 </Border>
 
@@ -107,10 +119,10 @@ function Dark-Soul {
                     </StackPanel>
                 </Border>
 
-                <!-- 3. Group Policy & Chris Titus -->
+                <!-- 3. Group Policy, UAC & Chris Titus -->
                 <Border Background="#0E0C08" BorderBrush="#4A3812" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="3. سياسات النظام وأداة Chris Titus" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <TextBlock Text="3. سياسات النظام، إشعارات UAC، وأداة Chris Titus" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
                         <Button x:Name="BtnGpedit" Content="فتح gpedit.msc مباشرة بنقرة واحدة"/>
                         <Border Background="#14110A" BorderBrush="#6B4E16" BorderThickness="1" CornerRadius="9" Padding="11" Margin="0,0,0,10">
                             <StackPanel>
@@ -119,6 +131,8 @@ function Dark-Soul {
                                 <TextBlock Text="الحالة المطلوبة: فعل (Enabled)" Foreground="#FBBF24" FontSize="12" FontWeight="Bold" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
+                        <Button x:Name="BtnDisableUAC" Content="تطفي إشعار وندوز (Disable UAC — إيقاف نافذة Yes / No)"/>
+                        <Button x:Name="BtnEnableUAC" Content="تشغيل / إرجاع إشعار وندوز (Enable UAC — تفعيل الوضع الافتراضي)"/>
                         <Button x:Name="BtnCTT" Content="فتح أداة Chris Titus (irm https://christitus.com/win | iex)"/>
                     </StackPanel>
                 </Border>
@@ -134,13 +148,14 @@ function Dark-Soul {
                     </StackPanel>
                 </Border>
 
-                <!-- 5. Browser & Discord Tweaks -->
+                <!-- 5. Browser, Discord & System Cleaner -->
                 <Border Background="#0E0C08" BorderBrush="#785A1A" BorderThickness="1.2" CornerRadius="12" Padding="15" Margin="0,0,0,6">
                     <StackPanel>
-                        <TextBlock Text="5. تويكات المتصفحات وديسكورد (Browser &amp; Discord Tweaks)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
-                        <TextBlock Text="تنفيذ أوامر التحسين المباشرة للمتصفحات وديسكورد (يُفضّل تشغيل PowerShell كمسؤول)" Foreground="#FCD34D" FontSize="12" Margin="0,0,0,10"/>
+                        <TextBlock Text="5. تويكات المتصفحات، ديسكورد، والتنظيف (Browser, Discord &amp; Clean)" Foreground="#FBBF24" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock Text="تنفيذ أوامر التحسين والتنظيف عبر CMD و PowerShell (يُفضّل التشغيل كمسؤول)" Foreground="#FCD34D" FontSize="12" Margin="0,0,0,10"/>
                         <Button x:Name="BtnBrowserTweak" Content="تشغيل تويك المتصفحات (Dark Soul Tweak browser — Chrome / Brave / Edge / Firefox / Opera / Vivaldi)"/>
                         <Button x:Name="BtnDiscordTweak" Content="تشغيل تويك ديسكورد (Dark Soul Tweak discord — إغلاق، أولوية، كاش، Overlay، DNS)"/>
+                        <Button x:Name="BtnCleanLogs" Content="تنظيف ملفات .log عبر CMD (يفتح CMD وينفّذ cd\ ثم del *.log /a /s /q /f ثم pause)"/>
                     </StackPanel>
                 </Border>
 
@@ -162,11 +177,18 @@ function Dark-Soul {
     $window = [Windows.Markup.XamlReader]::Load($reader)
 
     $btnStartupFolder = $window.FindName("BtnStartupFolder")
+    $btnRestorePoint  = $window.FindName("BtnRestorePoint")
     $btnPerf          = $window.FindName("BtnPerf")
+    $btnMsconfig      = $window.FindName("BtnMsconfig")
+    $btnTimerRes      = $window.FindName("BtnTimerRes")
+    $btnRam16         = $window.FindName("BtnRam16")
+    $btnRam32         = $window.FindName("BtnRam32")
     $btnGameBar       = $window.FindName("BtnGameBar")
     $btnGameMode      = $window.FindName("BtnGameMode")
     $btnGraphics      = $window.FindName("BtnGraphics")
     $btnGpedit        = $window.FindName("BtnGpedit")
+    $btnDisableUAC    = $window.FindName("BtnDisableUAC")
+    $btnEnableUAC     = $window.FindName("BtnEnableUAC")
     $btnCTT           = $window.FindName("BtnCTT")
     $btnPrivacy       = $window.FindName("BtnPrivacy")
     $btnStartup       = $window.FindName("BtnStartup")
@@ -174,6 +196,7 @@ function Dark-Soul {
     $btnPower         = $window.FindName("BtnPower")
     $btnBrowserTweak  = $window.FindName("BtnBrowserTweak")
     $btnDiscordTweak  = $window.FindName("BtnDiscordTweak")
+    $btnCleanLogs     = $window.FindName("BtnCleanLogs")
     $btnExit          = $window.FindName("BtnExit")
     $txtStatus        = $window.FindName("TxtStatus")
 
@@ -186,9 +209,34 @@ function Dark-Soul {
         Start-Process "explorer.exe" -ArgumentList "`"$startupDir`""
     })
 
+    $btnRestorePoint.Add_Click({
+        $txtStatus.Text = "تم فتح System Protection — يمكنك إنشاء Restore Point أو تخطيه حسب رغبتك"
+        Start-Process "control.exe" -ArgumentList "sysdm.cpl,,4"
+    })
+
     $btnPerf.Add_Click({
         $txtStatus.Text = "تم فتح خيارات الأداء — فعل فقط: Show window contents while dragging و Smooth edges of screen fonts"
         Start-Process "C:\Windows\System32\SystemPropertiesPerformance.exe"
+    })
+
+    $btnMsconfig.Add_Click({
+        $txtStatus.Text = "تم فتح msconfig — اذهب إلى Boot ثم Advanced options لتعديل عدد أنوية المعالج (CPU)"
+        Start-Process "msconfig.exe"
+    })
+
+    $btnTimerRes.Add_Click({
+        $txtStatus.Text = "جاري تفعيل GlobalTimerResolutionRequests..."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit", "-Command", "reg add 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel' /v GlobalTimerResolutionRequests /t REG_DWORD /d 1 /f; Write-Host 'GlobalTimerResolutionRequests = 1 applied (Restart PC to take full effect).' -ForegroundColor Yellow"
+    })
+
+    $btnRam16.Add_Click({
+        $txtStatus.Text = "جاري تطبيق تويك 16 رام..."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit", "-Command", "reg add 'HKLM\SYSTEM\ControlSet001\Control' /v SvcHostSplitThresholdInKB /t REG_DWORD /d 16777216 /f; Write-Host 'Dark Soul 16GB RAM tweak applied (Restart PC to apply).' -ForegroundColor Yellow"
+    })
+
+    $btnRam32.Add_Click({
+        $txtStatus.Text = "جاري تطبيق تويك 32 رام..."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit", "-Command", "reg add 'HKLM\SYSTEM\ControlSet001\Control' /v SvcHostSplitThresholdInKB /t REG_DWORD /d 33554432 /f; Write-Host 'Dark Soul 32GB RAM tweak applied (Restart PC to apply).' -ForegroundColor Yellow"
     })
 
     $btnGameBar.Add_Click({
@@ -209,6 +257,42 @@ function Dark-Soul {
     $btnGpedit.Add_Click({
         $txtStatus.Text = "تم فتح gpedit.msc — اتبع المسار إلى App Privacy ثم فعل Let Windows apps run in the background"
         Start-Process "gpedit.msc"
+    })
+
+    $btnDisableUAC.Add_Click({
+        $txtStatus.Text = "جاري تعطيل إشعارات UAC..."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit", "-Command", @"
+`$p = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+reg add "`$p" /v EnableLUA /t REG_DWORD /d 0 /f
+reg add "`$p" /v EnableVirtualization /t REG_DWORD /d 0 /f
+reg add "`$p" /v EnableInstallerDetection /t REG_DWORD /d 0 /f
+reg add "`$p" /v PromptOnSecureDesktop /t REG_DWORD /d 0 /f
+reg add "`$p" /v EnableSecureUIAPaths /t REG_DWORD /d 0 /f
+reg add "`$p" /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 0 /f
+reg add "`$p" /v ValidateAdminCodeSignatures /t REG_DWORD /d 0 /f
+reg add "`$p" /v EnableUIADesktopToggle /t REG_DWORD /d 0 /f
+reg add "`$p" /v ConsentPromptBehaviorUser /t REG_DWORD /d 0 /f
+reg add "`$p" /v FilterAdministratorToken /t REG_DWORD /d 0 /f
+Write-Host "UAC disabled. Restart Windows to apply completely." -ForegroundColor Yellow
+"@
+    })
+
+    $btnEnableUAC.Add_Click({
+        $txtStatus.Text = "جاري إعادة تفعيل إشعارات UAC..."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit", "-Command", @"
+`$p = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+reg add "`$p" /v EnableLUA /t REG_DWORD /d 1 /f
+reg add "`$p" /v EnableVirtualization /t REG_DWORD /d 1 /f
+reg add "`$p" /v EnableInstallerDetection /t REG_DWORD /d 1 /f
+reg add "`$p" /v PromptOnSecureDesktop /t REG_DWORD /d 1 /f
+reg add "`$p" /v EnableSecureUIAPaths /t REG_DWORD /d 1 /f
+reg add "`$p" /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 5 /f
+reg add "`$p" /v ValidateAdminCodeSignatures /t REG_DWORD /d 0 /f
+reg add "`$p" /v EnableUIADesktopToggle /t REG_DWORD /d 0 /f
+reg add "`$p" /v ConsentPromptBehaviorUser /t REG_DWORD /d 3 /f
+reg add "`$p" /v FilterAdministratorToken /t REG_DWORD /d 0 /f
+Write-Host "UAC re-enabled to default Windows settings. Restart Windows to apply." -ForegroundColor Green
+"@
     })
 
     $btnCTT.Add_Click({
@@ -315,6 +399,11 @@ if not "%BWX_SILENT%"=="1" pause
         $batPath = Join-Path $env:TEMP "DarkSoul_Discord_Tweak.bat"
         Set-Content -Path $batPath -Value $discordScript -Encoding ASCII
         Start-Process -FilePath $batPath -Verb RunAs
+    })
+
+    $btnCleanLogs.Add_Click({
+        $txtStatus.Text = "جاري فتح CMD وتنفيذ أمر تنظيف ملفات .log..."
+        Start-Process "cmd.exe" -ArgumentList "/k", "cd\ & echo Cleaning .log files... & del *.log /a /s /q /f & pause"
     })
 
     $btnExit.Add_Click({
