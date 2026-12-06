@@ -194,7 +194,8 @@ function Dark-Soul {
         $window.Close()
     })
 
-    [void]$window.ShowDialog()
+   [void]$window.ShowDialog()
 }
 
 Set-Alias -Name ds -Value Dark-Soul
+Dark-Soul
