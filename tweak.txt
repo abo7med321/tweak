@@ -194,8 +194,13 @@ function Dark-Soul {
         $window.Close()
     })
 
-   [void]$window.ShowDialog()
+    [void]$window.ShowDialog()
 }
 
 Set-Alias -Name ds -Value Dark-Soul
-Dark-Soul
+
+if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') {
+    powershell.exe -STA -ExecutionPolicy Bypass -NoProfile -Command "irm 'https://raw.githubusercontent.com/abo7med321/tweak/main/tweak.txt' | iex"
+} else {
+    Dark-Soul
+}
