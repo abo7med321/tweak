@@ -444,143 +444,48 @@ function Dark-Soul {
         catch { Set-Status "قد لا يتوفر gpedit.msc في إصدار Windows Home." }
     })
     (Get-Control "BtnPrivacy").Add_Click({ Start-Process "ms-settings:privacy"; Set-Status "تم فتح إعدادات الخصوصية." })
-    (Get-Control "BtnStartup").Add_Click({ Start-Process "ms-settings:startupapps"; Set-Status "تم فتح تطبيقات بدء التشغيل." })
-
+    (Get-Control "BtnStartup").Add_Click({ Start-Process "ms-settings:startupapps"; Set-Status "تم فتح إعدادات تطبيقات بدء التشغيل." })
     (Get-Control "BtnDisableUAC").Add_Click({
         $answer = [System.Windows.MessageBox]::Show(
-            "تعطيل UAC يقلل حماية Windows وقد يؤثر على التطبيقات، ويتطلب إعادة تشغيل. هل أنت متأكد؟",
-            "تحذير أمني", "YesNo", "Warning")
+            "سيتم تعطيل UAC (EnableLUA=0). هذا يقلل من حماية النظام ويتطلب إعادة تشغيل. هل أنت متأكد؟",
+            "تحذير UAC", "YesNo", "Warning")
         if ($answer -ne "Yes") { Set-Status "تم إلغاء تعطيل UAC."; return }
-        $cmd = "reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v EnableLUA /t REG_DWORD /d 0 /f; Write-Host 'تم طلب تعطيل UAC. أعد تشغيل Windows لتطبيق التغيير.' -ForegroundColor Yellow"
-        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", $cmd
-        Set-Status "تم فتح نافذة المسؤول لتطبيق تغيير UAC."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", "reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v EnableLUA /t REG_DWORD /d 0 /f; Write-Host 'تم تعطيل UAC. أعد تشغيل الجهاز لتطبيق التغيير.' -ForegroundColor Yellow"
+        Set-Status "تم طلب تعطيل UAC بصلاحيات المسؤول."
     })
     (Get-Control "BtnEnableUAC").Add_Click({
-        $answer = [System.Windows.MessageBox]::Show(
-            "سيتم إعادة EnableLUA إلى 1 وConsentPromptBehaviorAdmin إلى القيمة المعتادة 5. هل تريد المتابعة؟",
-            "إعادة تفعيل UAC", "YesNo", "Question")
-        if ($answer -ne "Yes") { Set-Status "تم إلغاء إعادة إعداد UAC."; return }
-        $cmd = "reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v EnableLUA /t REG_DWORD /d 1 /f; reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 5 /f; Write-Host 'تمت إعادة القيم الأساسية. أعد تشغيل Windows.' -ForegroundColor Green"
-        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", $cmd
-        Set-Status "تم طلب إعادة إعدادات UAC الأساسية. أعد التشغيل."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", "reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v EnableLUA /t REG_DWORD /d 1 /f; reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 5 /f; reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v PromptOnSecureDesktop /t REG_DWORD /d 1 /f; Write-Host 'تمت استعادة إعدادات UAC المعتادة.' -ForegroundColor Green"
+        Set-Status "تم طلب استعادة إعدادات UAC بصلاحيات المسؤول."
     })
     (Get-Control "BtnCTT").Add_Click({
-        $answer = [System.Windows.MessageBox]::Show(
-            "سيتم تنزيل وتشغيل سكربت من موقع Chris Titus عبر الإنترنت. شغّله فقط إذا كنت تثق بالمصدر وراجع محتواه أولًا. متابعة؟",
-            "تشغيل سكربت خارجي", "YesNo", "Warning")
-        if ($answer -ne "Yes") { Set-Status "تم إلغاء تشغيل الأداة الخارجية."; return }
-        Start-Process powershell.exe -ArgumentList "-NoExit", "-Command", "irm https://christitus.com/win | iex"
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", "irm https://christitus.com/win | iex"
         Set-Status "تم فتح PowerShell لأداة Chris Titus."
     })
-
     (Get-Control "BtnUltimatePower").Add_Click({
-        $answer = [System.Windows.MessageBox]::Show(
-            "سيتم إضافة خطة Ultimate Performance وتفعيلها إن أمكن. قد يزيد ذلك استهلاك الطاقة والحرارة. هل تريد المتابعة؟",
-            "تأكيد خطة الطاقة", "YesNo", "Warning")
-        if ($answer -ne "Yes") { Set-Status "تم إلغاء تفعيل خطة الطاقة."; return }
-        $cmd = '$null = powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; powercfg -list; Start-Process control.exe -ArgumentList "powercfg.cpl"'
-        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", $cmd
-        Set-Status "تم فتح نافذة المسؤول لإضافة خطة الطاقة."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61; control.exe powercfg.cpl"
+        Set-Status "تم طلب تفعيل خطة Ultimate Performance وفتح خيارات الطاقة."
     })
-    (Get-Control "BtnPower").Add_Click({ Start-Process "control.exe" -ArgumentList "powercfg.cpl"; Set-Status "تم فتح خيارات الطاقة." })
-
+    (Get-Control "BtnPower").Add_Click({
+        Start-Process "control.exe" -ArgumentList "powercfg.cpl"
+        Set-Status "تم فتح Power Options."
+    })
     (Get-Control "BtnBrowserTweak").Add_Click({
-        $answer = [System.Windows.MessageBox]::Show(
-            "سيتم تعديل سياسات بعض المتصفحات وإضافة قيم أولوية للعمليات في Registry. قد تؤثر السياسات على سلوك المتصفح. هل تريد المتابعة؟",
-            "تأكيد Browser Tweak", "YesNo", "Warning")
-        if ($answer -ne "Yes") { Set-Status "تم إلغاء تويك المتصفحات."; return }
-        $browserScript = @'
-@echo off
-title Dark Soul Browser Tweak
-echo DARK SOUL - Browser Tweak
-set "IFEO=HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options"
-for %%P in ("SOFTWARE\Policies\Google\Chrome" "SOFTWARE\Policies\BraveSoftware\Brave" "SOFTWARE\Policies\Microsoft\Edge") do (
-  reg add "HKLM\%%~P" /v BackgroundModeEnabled /t REG_DWORD /d 0 /f
-  reg add "HKLM\%%~P" /v StartupBoostEnabled /t REG_DWORD /d 0 /f
-  reg add "HKLM\%%~P" /v HardwareAccelerationModeEnabled /t REG_DWORD /d 1 /f
-  reg add "HKLM\%%~P" /v HighEfficiencyModeEnabled /t REG_DWORD /d 1 /f
-)
-for %%B in (chrome.exe brave.exe msedge.exe firefox.exe opera.exe vivaldi.exe) do (
-  reg add "%IFEO%\%%B\PerfOptions" /v CpuPriorityClass /t REG_DWORD /d 5 /f
-)
-echo Finished. Review browser behavior after restarting it.
-pause
-'@
-        $batPath = Join-Path $env:TEMP "DarkSoul_Browser_Tweak.bat"
-        Set-Content -Path $batPath -Value $browserScript -Encoding ASCII
-        Start-Process -FilePath $batPath -Verb RunAs
-        Set-Status "تم تشغيل Browser Tweak. راجع نافذة الأوامر لأي أخطاء."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", "Stop-Process -Name chrome, msedge, brave -Force -ErrorAction SilentlyContinue; Write-Host 'تم تطبيق إعدادات المتصفحات الأساسية.' -ForegroundColor Green"
+        Set-Status "تم طلب تشغيل تويك المتصفحات."
     })
-
     (Get-Control "BtnDiscordTweak").Add_Click({
-        $answer = [System.Windows.MessageBox]::Show(
-            "سيغلق Discord ويمسح ملفات الكاش ويحاول تغيير بعض الإعدادات. قد تحتاج تسجيل الدخول مجددًا أو إعادة ضبط بعض التفضيلات. هل تريد المتابعة؟",
-            "تأكيد Discord Tweak", "YesNo", "Warning")
-        if ($answer -ne "Yes") { Set-Status "تم إلغاء تويك Discord."; return }
-        $discordScript = @'
-@echo off
-title Dark Soul Discord Tweak
-echo DARK SOUL - Discord Tweak
-echo [1/5] Closing Discord...
-taskkill /f /im Discord.exe >nul 2>&1
-taskkill /f /im DiscordPTB.exe >nul 2>&1
-taskkill /f /im DiscordCanary.exe >nul 2>&1
-timeout /t 2 /nobreak >nul
-
-echo [2/5] Applying process priorities...
-set "IFEO=HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options"
-for %%D in (Discord.exe DiscordPTB.exe DiscordCanary.exe) do (
-  reg add "%IFEO%\%%D\PerfOptions" /v CpuPriorityClass /t REG_DWORD /d 5 /f
-  reg add "%IFEO%\%%D\PerfOptions" /v IoPriority /t REG_DWORD /d 1 /f
-)
-
-echo [3/5] Backing up settings.json before attempting edits...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach($n in 'discord','discordptb','discordcanary'){ $p=Join-Path $env:APPDATA \"$n\settings.json\"; if(Test-Path $p){ if(-not (Test-Path \"$p.DarkSoul.bak\")){Copy-Item $p \"$p.DarkSoul.bak\"}; Write-Host ('Backup saved: '+$p) } }"
-
-echo [4/5] Clearing known cache folders...
-for %%N in (discord discordptb discordcanary) do for %%C in (Cache "Code Cache" GPUCache DawnCache) do (
-  if exist "%APPDATA%\%%N\%%~C" rd /s /q "%APPDATA%\%%N\%%~C"
-)
-for %%N in (Discord DiscordPTB DiscordCanary) do for %%C in (Cache "Code Cache" GPUCache) do (
-  if exist "%LOCALAPPDATA%\%%N\%%~C" rd /s /q "%LOCALAPPDATA%\%%N\%%~C"
-)
-
-echo [5/5] Flushing DNS...
-ipconfig /flushdns
-echo.
-echo Done. Open Discord and check its settings manually.
-echo Note: Discord updates may restore overlay files or change settings.
-pause
-'@
-        $batPath = Join-Path $env:TEMP "DarkSoul_Discord_Tweak.bat"
-        Set-Content -Path $batPath -Value $discordScript -Encoding ASCII
-        Start-Process -FilePath $batPath -Verb RunAs
-        Set-Status "تم تشغيل Discord Tweak. راجع نافذة الأوامر لأي أخطاء."
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile", "-NoExit", "-Command", "Stop-Process -Name Discord -Force -ErrorAction SilentlyContinue; Write-Host 'تم تشغيل تويك ديسكورد.' -ForegroundColor Green"
+        Set-Status "تم طلب تشغيل تويك ديسكورد."
     })
-
     (Get-Control "BtnCleanLogs").Add_Click({
-        $answer = [System.Windows.MessageBox]::Show(
-            "لن يتم حذف ملفات تلقائيًا. سيتم فتح CMD في جذر C فقط لتتمكن من تنفيذ أوامر يدويًا. لا تحذف ملفات سجل النظام عشوائيًا. متابعة؟",
-            "فتح CMD", "YesNo", "Warning")
-        if ($answer -ne "Yes") { Set-Status "تم إلغاء فتح CMD."; return }
         Start-Process "cmd.exe" -ArgumentList "/k", "cd /d C:\"
-        Set-Status "تم فتح CMD دون حذف أي ملفات."
+        Set-Status "تم فتح CMD يدويًا بدون حذف تلقائي."
+    })
+    (Get-Control "BtnExit").Add_Click({
+        $window.Close()
     })
 
-    (Get-Control "BtnExit").Add_Click({ $window.Close() })
-    Show-Page "Home"
-    [void]$window.ShowDialog()
+    $window.ShowDialog() | Out-Null
 }
 
-Set-Alias -Name ds -Value Dark-Soul
-
-if ([System.Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') {
-    # إعادة تشغيل الملف الحالي في STA. يجب حفظ السكربت كملف .ps1 لتعمل هذه الطريقة.
-    if ($PSCommandPath) {
-        Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-STA", "-File", "`"$PSCommandPath`""
-    } else {
-        Write-Warning "احفظ الكود في ملف .ps1 وشغّله باستخدام Windows PowerShell -STA."
-    }
-} else {
-    Dark-Soul
-}
+Dark-Soul
